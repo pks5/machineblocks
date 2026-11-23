@@ -312,6 +312,7 @@ function mb_param_text(config, settings, default = undef) = mb_param(config, set
 function mb_param_textFace(config, settings, default = undef) = mb_param(config, settings, "textFace", default != undef ? default : "x-");
 function mb_param_textDepth(config, settings, default = undef) = mb_param(config, settings, "textDepth", default != undef ? default : -0.25);
 function mb_param_textFont(config, settings, default = undef) = mb_param(config, settings, "textFont", default != undef ? default : "Liberation Sans");
+function mb_param_textStyle(config, settings, default = undef) = mb_param(config, settings, "textStyle", default != undef ? default : "");
 function mb_param_textSize(config, settings, default = undef) = mb_param(config, settings, "textSize", default != undef ? default : 4);
 function mb_param_textSpacing(config, settings, default = undef) = mb_param(config, settings, "textSpacing", default != undef ? default : 1);
 function mb_param_textAlign(config, settings, default = undef) = mb_align_resolve(mb_param(config, settings, "textAlign", default != undef ? default : "center"));

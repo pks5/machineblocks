@@ -166,8 +166,6 @@ studIcon = "../../pattern/bolt-solid-full.svg"; // [none:None, ../pattern/anchor
 mb_config = mb__com__machineblocks__scad__config__DefaultConfigSet__func__config(configProfile);
 baseRoundingRadius = [baseRoundingRadiusX, baseRoundingRadiusY, baseRoundingRadiusZ];
 bevel = [bevel0, bevel1, bevel2, bevel3];
-// textStyle is customizer-only — NativeBlock has textFont (may include :style=…)
-textFontFull = str(textFont, (textStyle == "" ? "" : str(":style=", textStyle)));
 recessDepthResolved = recessDepthAuto ? "auto" : recessDepth;
 // Per-axis customizer UI → V3 NativeBlock / mb_param_* keys
 holeXYZType = [holeXType, holeYType, holeZType];
@@ -213,7 +211,8 @@ mb__com__machineblocks__scad__bricks__Standard(
         ["textFace",             textFace],
         ["textDepth",            textDepth],
         ["textSize",             textSize],
-        ["textFont",             textFontFull],
+        ["textFont",             textFont],
+        ["textStyle",            textStyle],
         ["textSpacing",          textSpacing],
         ["textColor",            textColor],
         ["baseColor",            baseColor],
@@ -271,6 +270,7 @@ module mb__com__machineblocks__scad__bricks__Standard(config = undef, settings =
     textDepth           = mb_param_textDepth(config, settings, 0.5);
     textSize            = mb_param_textSize(config, settings, 9);
     textFont            = mb_param_textFont(config, settings, "RBNo3.1 Black");
+    textStyle          = mb_param_textStyle(config, settings, "");
     textSpacing         = mb_param_textSpacing(config, settings, 1);
     textColor           = mb_param_textColor(config, settings, "#303D4E");
     baseColor           = mb_param_baseColor(config, settings);
@@ -317,6 +317,7 @@ module mb__com__machineblocks__scad__bricks__Standard(config = undef, settings =
             ["textDepth",           textDepth],
             ["textSize",            textSize],
             ["textFont",            textFont],
+            ["textStyle",           textStyle],
             ["textSpacing",         textSpacing],
             ["textColor",           textColor],
             ["baseColor",           baseColor],

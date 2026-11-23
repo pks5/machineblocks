@@ -4420,6 +4420,29 @@
       <value>Liberation Sans</value>
       <scad:value>Liberation Sans</scad:value>
     </textFont>
+    <textStyle type="type:Text">
+      <documentation>
+        Text style such as bold, italic, etc.
+      </documentation>
+      <examples>
+        <example title="font" language="org.blockml.bml.language.BML" snippet="true">
+          <![CDATA[<NativeBlock textStyle="Bold" />]]>
+        </example>
+        <scad:example title="font" language="org.blockml.bml.language.OpenSCAD" snippet="true">
+          <![CDATA[
+          ...
+          ["textStyle", "Bold"]
+          ...
+          ]]>
+        </scad:example>
+      </examples>
+      <groups>
+        <mbgroup:Text />
+        <mbgroup:FrequentAiUsage />
+      </groups>
+      <value></value>
+      <scad:value></scad:value>
+    </textStyle>
     <textOffset type="mbt:OffsetXY">
       <documentation>
         Offset of the text from its normal position (OffsetXY, default GridUnitXY).

@@ -23,6 +23,7 @@ function mb_block_part__text_decorator(block_obj, subtract = false) =
         text_align = mb_block_get_text_align(block_obj),
         text_offset = mb_block_get_text_offset(block_obj),
         text_color = mb_block_get_text_color(block_obj),
+        text_style = mb_block_get_text_style(block_obj),
         has_recess = mb_block_has_recess(block_obj),
 
         expand = mb_face_has_common(text_face, "x-") 
@@ -68,7 +69,7 @@ function mb_block_part__text_decorator(block_obj, subtract = false) =
         text_decorator,
         text_size,
         undef,
-        text_font,
+        mb_is_empty_string(text_style) ? text_font : str(text_font, ":style=", text_style),
         text_spacing,
         text_align,
         face = text_face,

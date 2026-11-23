@@ -601,7 +601,8 @@ function mb_block_obj(
                 mb_param_textSpacing(config, settings),
                 mb_param_textAlign(config, settings),
                 mb_param_textOffset(config, settings),
-                mb_param_textColor(config, settings)
+                mb_param_textColor(config, settings),
+                mb_param_textStyle(config, settings)
             ], // 25 Text
             [
                 mb_param_pcb(config, settings),
@@ -840,6 +841,7 @@ function mb_block_get_text_spacing(block_obj) =                     block_obj[25
 function mb_block_get_text_align(block_obj) =                       block_obj[25][6];
 function mb_block_get_text_offset(block_obj) =                      block_obj[25][7];
 function mb_block_get_text_color(block_obj) =                       block_obj[25][8];
+function mb_block_get_text_style(block_obj) =                       block_obj[25][9];
 
 // PCB
 function mb_block_get_pcb(block_obj) =                             block_obj[26][0];
