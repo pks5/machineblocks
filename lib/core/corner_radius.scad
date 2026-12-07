@@ -87,6 +87,12 @@ function mb_corner_radius_from_side_views(r) =
 
 function mb_radius_pair_resolve(v, default = [0, 0], mul = 1, min_value = undef, precision = undef) =
     let(
+        // mul is one scale for both components, or [scale_a, scale_b].
+        // The two components of a pair lie on different world axes
+        // ([xy,yx], [xz,zx], [yz,zy]) and must not share one scale.
+        mul_a = is_list(mul) ? mul[0] : mul,
+        mul_b = is_list(mul) ? (len(mul) > 1 ? mul[1] : mul[0]) : mul,
+
         p0 =
             is_num(v) ? [v, v] :
             is_list(v) ? [
@@ -96,8 +102,8 @@ function mb_radius_pair_resolve(v, default = [0, 0], mul = 1, min_value = undef,
             default,
 
         p1 = [
-            p0[0] * mul,
-            p0[1] * mul
+            p0[0] * mul_a,
+            p0[1] * mul_b
         ],
 
         p2 = is_undef(min_value) ? p1 : [
@@ -138,9 +144,11 @@ function mb_corner_radius_resolve(
             default
     )
     [
-        mb_radius_pair_resolve(r[0], default[0], m[0], min_value, precision), // [xy, yx]
-        mb_radius_pair_resolve(r[1], default[1], m[1], min_value, precision), // [xz, zx]
-        mb_radius_pair_resolve(r[2], default[2], m[2], min_value, precision)  // [yz, zy]
+        // Each component scales with the world axis of its extent:
+        // xy/xz → X, yx/yz → Y, zx/zy → Z.
+        mb_radius_pair_resolve(r[0], default[0], [m[0], m[1]], min_value, precision), // [xy, yx]
+        mb_radius_pair_resolve(r[1], default[1], [m[0], m[2]], min_value, precision), // [xz, zx]
+        mb_radius_pair_resolve(r[2], default[2], [m[1], m[2]], min_value, precision)  // [yz, zy]
     ];
 
 // true = this pair is inactive / no usable radius
