@@ -16,13 +16,13 @@ use <../config/DefaultConfigSet.scad>;
 // Config profile
 configProfile = "preview"; // [preview:Preview, print:Print]
 
-size = [4, 2, 3];
+size = [4, 4, 3];
 baseCutoutType = "standard";
 pillars = true;
 baseReliefCut = false;
 baseReliefCutHeight = 0.375;
 baseReliefCutThickness = 0.375;
-baseRoundingRadius = 0;
+baseRoundingRadius = [0, [0,0,[1, 2.5],[1, 2.5]] , 0];
 grille = "none";
 grilleInverted = false;
 grilleDepth = 1;

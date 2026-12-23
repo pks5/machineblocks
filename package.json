@@ -4,28 +4,31 @@
     "description": "The MachineBlocks Core Library",
     "license": "Apache-2.0",
     "blockml": {
-      "library": "./blocks/com/machineblocks/bml/Library.bml"
+        "library": "./blocks/com/machineblocks/bml/Library.bml"
     },
     "repository": {
-      "type": "git",
-      "url": "https://github.com/pks5/machineblocks.git"
+        "type": "git",
+        "url": "https://github.com/pks5/machineblocks.git"
     },
     "files": [
-      "blocks",
-      "config",
-      "lib",
-      "pattern",
-      "README.md",
-      "LICENSE"
+        "blocks",
+        "config",
+        "lib",
+        "pattern",
+        "README.md",
+        "LICENSE"
     ],
     "publishConfig": {
-      "access": "public"
+        "access": "public"
+    },
+    "scripts": {
+        "deps:set": "node scripts/deps-set.mjs"
     },
     "dependencies": {
-      "@blockml/core": "^1.4.6"
+        "@blockml/core": "^1.4.7"
     },
     "devDependencies": {
-      "@blockml/cli": "^0.9.19",
-      "@machineblocks/cli": "^0.3.1"
+        "@blockml/cli": "^0.9.21",
+        "@machineblocks/cli": "^0.3.2"
     }
-  }
+}
