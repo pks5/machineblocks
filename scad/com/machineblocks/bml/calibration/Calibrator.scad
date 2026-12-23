@@ -19,7 +19,6 @@ configProfile = "fine"; // [fine:Fine, standard:Standard]
 base = false;
 studs = false;
 alignChildren = "ccs";
-size = [max(((2 * numberOfSamples) + 1), labelSize), 12, 2];
 numberOfSamples = 5;
 font = "Liberation Sans";
 fontSize = 3;
@@ -43,7 +42,6 @@ mb__com__machineblocks__bml__calibration__Calibrator(
         ["base", base],
         ["studs", studs],
         ["alignChildren", alignChildren],
-        ["size", size],
         ["numberOfSamples", numberOfSamples],
         ["font", font],
         ["fontSize", fontSize],
@@ -64,11 +62,11 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
     base = mb_param_base(config, settings, false);
     studs = mb_param_studs(config, settings, false);
     alignChildren = mb_param_alignChildren(config, settings, "ccs");
-    size = mb_param_size(config, settings);
     numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
     font = mb_param(config, settings, "font", "Liberation Sans");
     fontSize = mb_param(config, settings, "fontSize", 3);
     labelSize = mb_param(config, settings, "labelSize", 5);
+    size = mb_param_size(config, settings, [max(((2 * numberOfSamples) + 1), labelSize), 12, 2]);
     studDiameterAdjustmentValueStart = mb_param(config, settings, "studDiameterAdjustmentValueStart", 0);
     studDiameterAdjustmentValueStep = mb_param(config, settings, "studDiameterAdjustmentValueStep", 0.1);
     baseWallThicknessAdjustmentValueStart = mb_param(config, settings, "baseWallThicknessAdjustmentValueStart", -0.3);
@@ -81,6 +79,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
     align = mb_param_align(config, settings);
     offset = mb_param_offset(config, settings);
     direction = mb_param_direction(config, settings);
+    render = mb_param_render(config, settings);
     gen_assembly = mb_assembly(config, settings, size, direction);
     gen_renderGroups = mb_param_renderGroups(config, settings);
     mb_block(
@@ -92,13 +91,15 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
             ["size", size],
             ["align", align],
             ["offset", offset],
-            ["direction", direction]
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
         ]
     ) {
         gen_part_base_stud = "base_stud";
         gen_group_base_stud = gen_part_base_stud;
         gen_ns_base_stud = gen_part_base_stud;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__Base(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_base_stud)],
@@ -116,7 +117,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_samples_stud = "samples_stud";
         gen_group_samples_stud = gen_part_samples_stud;
         gen_ns_samples_stud = gen_part_samples_stud;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__StudDiameter(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_samples_stud)],
@@ -130,7 +131,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_base_wall = "base_wall";
         gen_group_base_wall = gen_part_base_wall;
         gen_ns_base_wall = gen_part_base_wall;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__Base(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_base_wall)],
@@ -148,7 +149,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_samples_wall = "samples_wall";
         gen_group_samples_wall = gen_part_samples_wall;
         gen_ns_samples_wall = gen_part_samples_wall;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__BaseWallThickness(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_samples_wall)],
@@ -162,7 +163,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_base_tube = "base_tube";
         gen_group_base_tube = gen_part_base_tube;
         gen_ns_base_tube = gen_part_base_tube;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__Base(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_base_tube)],
@@ -180,7 +181,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_samples_tube = "samples_tube";
         gen_group_samples_tube = gen_part_samples_tube;
         gen_ns_samples_tube = gen_part_samples_tube;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__TubeDiameter(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_samples_tube)],
@@ -194,7 +195,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_base_pin = "base_pin";
         gen_group_base_pin = gen_part_base_pin;
         gen_ns_base_pin = gen_part_base_pin;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__Base(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_base_pin)],
@@ -212,7 +213,7 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
         gen_part_samples_pin = "samples_pin";
         gen_group_samples_pin = gen_part_samples_pin;
         gen_ns_samples_pin = gen_part_samples_pin;
-        mb_block(
+        mb__com__machineblocks__bml__calibration__Calibrator__PinDiameter(
             config = config,
             settings = [
                 ["id", mb_block_id(gen_blockId, gen_part_samples_pin)],
@@ -227,5 +228,325 @@ module mb__com__machineblocks__bml__calibration__Calibrator(config = undef, sett
 }
 
 /* Optional Sub Modules */
+module mb__com__machineblocks__bml__calibration__Calibrator__Base(config = undef, settings = undef) {
+    label = mb_param(config, settings, "label", "");
+    numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
+    valueStart = mb_param(config, settings, "valueStart", 0);
+    valueStep = mb_param(config, settings, "valueStep", 0.1);
+    font = mb_param(config, settings, "font", "Liberation Sans");
+    fontSize = mb_param(config, settings, "fontSize", 3);
+    labelSize = mb_param(config, settings, "labelSize", 5);
+    gen_blockId = mb_param_id(config, settings, "com.machineblocks.bml.calibration.Calibrator.Base");
+    size = mb_param_size(config, settings);
+    align = mb_param_align(config, settings);
+    offset = mb_param_offset(config, settings);
+    direction = mb_param_direction(config, settings);
+    alignChildren = mb_param_alignChildren(config, settings);
+    render = mb_param_render(config, settings);
+    gen_assembly = mb_assembly(config, settings, size, direction);
+    gen_renderGroups = mb_param_renderGroups(config, settings);
+    mb_block(
+        config = config,
+        settings = [
+            ["id", gen_blockId],
+            ["base", false],
+            ["studs", false],
+            ["size", size],
+            ["align", align],
+            ["offset", offset],
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
+        ]
+    ) {
+        gen_part_strip = "strip";
+        gen_group_strip = gen_part_strip;
+        gen_ns_strip = gen_part_strip;
+        mb_block(
+            config = config,
+            settings = [
+                ["id", mb_block_id(gen_blockId, gen_part_strip)],
+                ["render", mb_group_render(gen_renderGroups, gen_group_strip)],
+                ["align", "ccs"],
+                ["size", [((2 * numberOfSamples) + 1), 1, 1]],
+                ["sizeMod", [["z+", -0.5]]],
+                ["baseCutoutType", "none"],
+                ["studs", false],
+                ["baseAdjustment", [["y-", 0.11], ["y+", 0.11]]]
+            ]
+        );
+        gen_part_label = "label";
+        gen_group_label = gen_part_label;
+        gen_ns_label = gen_part_label;
+        mb_block(
+            config = config,
+            settings = [
+                ["id", mb_block_id(gen_blockId, gen_part_label)],
+                ["render", mb_group_render(gen_renderGroups, gen_group_label)],
+                ["align", "ccs"],
+                ["size", [labelSize, 1, 1]],
+                ["sizeMod", [["z+", -0.5]]],
+                ["offset", mb_assembly_offset([0, 1, 0], gen_assembly, gen_renderGroups, gen_group_label)],
+                ["text", label],
+                ["textFont", font],
+                ["textSize", fontSize],
+                ["textFace", "z+"],
+                ["textDepth", -0.25],
+                ["baseCutoutType", "none"],
+                ["studs", false],
+                ["baseAdjustment", [["y-", 0.11], ["y+", 0.11]]]
+            ]
+        );
+        for (i = [0 : numberOfSamples - 1]) {
+            gen_part_sample = "sample";
+            gen_group_sample = gen_part_sample;
+            gen_ns_sample = gen_part_sample;
+            mb_block(
+                config = config,
+                settings = [
+                    ["id", mb_block_id(gen_blockId, gen_part_sample)],
+                    ["render", mb_group_render(gen_renderGroups, gen_group_sample)],
+                    ["align", "ccs"],
+                    ["size", [1, 1, 1]],
+                    ["sizeMod", [["z+", -0.5]]],
+                    ["offset", mb_assembly_offset([(2 * (i - floor((0.5 * numberOfSamples)))), -1, 0], gen_assembly, gen_renderGroups, gen_group_sample)],
+                    ["text", mb__com__machineblocks__bml__calibration__Calibrator__Utils__formatValue((valueStart + (i * valueStep)))],
+                    ["textFont", font],
+                    ["textSize", fontSize],
+                    ["textFace", "z+"],
+                    ["textDepth", 0.25],
+                    ["baseCutoutType", "none"],
+                    ["studs", false]
+                ]
+            );
+        }
+    }
+}
+
+module mb__com__machineblocks__bml__calibration__Calibrator__StudDiameter(config = undef, settings = undef) {
+    numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
+    valueStart = mb_param(config, settings, "valueStart", 0);
+    valueStep = mb_param(config, settings, "valueStep", 0.1);
+    gen_blockId = mb_param_id(config, settings, "com.machineblocks.bml.calibration.Calibrator.StudDiameter");
+    align = mb_param_align(config, settings);
+    offset = mb_param_offset(config, settings);
+    direction = mb_param_direction(config, settings);
+    alignChildren = mb_param_alignChildren(config, settings);
+    render = mb_param_render(config, settings);
+    gen_parts = [
+    ["sample", [1, 1, 0.4], "west", [0, 0, 0]]
+    ];
+    size = mb_parts_total_size(gen_parts);
+    gen_assembly = mb_assembly(config, settings, size, direction);
+    gen_renderGroups = mb_param_renderGroups(config, settings);
+    mb_block(
+        config = config,
+        settings = [
+            ["id", gen_blockId],
+            ["base", false],
+            ["studs", false],
+            ["size", size],
+            ["align", align],
+            ["offset", offset],
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
+        ]
+    ) {
+        for (i = [0 : numberOfSamples - 1]) {
+            gen_part_sample = "sample";
+            gen_group_sample = gen_part_sample;
+            gen_ns_sample = gen_part_sample;
+            mb_block(
+                config = config,
+                settings = [
+                    ["id", mb_block_id(gen_blockId, gen_part_sample)],
+                    ["render", mb_group_render(gen_renderGroups, gen_group_sample)],
+                    ["align", "ccs"],
+                    ["size", [1, 1, 0.4]],
+                    ["baseCutoutType", "none"],
+                    ["studDiameterAdjustment", (round((valueStart + (i * valueStep)) * 10) / 10)],
+                    ["offset", mb_assembly_offset([(2 * (i - floor((0.5 * numberOfSamples)))), 0, 0.5], gen_assembly, gen_renderGroups, gen_group_sample)]
+                ]
+            );
+        }
+    }
+}
+
+module mb__com__machineblocks__bml__calibration__Calibrator__BaseWallThickness(config = undef, settings = undef) {
+    numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
+    valueStart = mb_param(config, settings, "valueStart", -0.3);
+    valueStep = mb_param(config, settings, "valueStep", 0.1);
+    gen_blockId = mb_param_id(config, settings, "com.machineblocks.bml.calibration.Calibrator.BaseWallThickness");
+    align = mb_param_align(config, settings);
+    offset = mb_param_offset(config, settings);
+    direction = mb_param_direction(config, settings);
+    alignChildren = mb_param_alignChildren(config, settings);
+    render = mb_param_render(config, settings);
+    gen_parts = [
+    ["sample", [1, 1, 1], "west", [0, 0, 0]]
+    ];
+    size = mb_parts_total_size(gen_parts);
+    gen_assembly = mb_assembly(config, settings, size, direction);
+    gen_renderGroups = mb_param_renderGroups(config, settings);
+    mb_block(
+        config = config,
+        settings = [
+            ["id", gen_blockId],
+            ["base", false],
+            ["studs", false],
+            ["size", size],
+            ["align", align],
+            ["offset", offset],
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
+        ]
+    ) {
+        for (i = [0 : numberOfSamples - 1]) {
+            gen_part_sample = "sample";
+            gen_group_sample = gen_part_sample;
+            gen_ns_sample = gen_part_sample;
+            mb_block(
+                config = config,
+                settings = [
+                    ["id", mb_block_id(gen_blockId, gen_part_sample)],
+                    ["render", mb_group_render(gen_renderGroups, gen_group_sample)],
+                    ["align", "ccs"],
+                    ["size", [1, 1, 1]],
+                    ["studs", false],
+                    ["rotation", [180, 0, 0]],
+                    ["baseWallThicknessAdjustment", (round((valueStart + (i * valueStep)) * 10) / 10)],
+                    ["topPlateHelpers", false],
+                    ["offset", mb_assembly_offset([(2 * (i - floor((0.5 * numberOfSamples)))), 0, -0.5], gen_assembly, gen_renderGroups, gen_group_sample)]
+                ]
+            );
+        }
+    }
+}
+
+module mb__com__machineblocks__bml__calibration__Calibrator__TubeDiameter(config = undef, settings = undef) {
+    numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
+    valueStart = mb_param(config, settings, "valueStart", -0.3);
+    valueStep = mb_param(config, settings, "valueStep", 0.1);
+    gen_blockId = mb_param_id(config, settings, "com.machineblocks.bml.calibration.Calibrator.TubeDiameter");
+    align = mb_param_align(config, settings);
+    offset = mb_param_offset(config, settings);
+    direction = mb_param_direction(config, settings);
+    alignChildren = mb_param_alignChildren(config, settings);
+    render = mb_param_render(config, settings);
+    gen_parts = [
+    ["sample", [2, 2, 1], "west", [0, 0, 0]]
+    ];
+    size = mb_parts_total_size(gen_parts);
+    gen_assembly = mb_assembly(config, settings, size, direction);
+    gen_renderGroups = mb_param_renderGroups(config, settings);
+    mb_block(
+        config = config,
+        settings = [
+            ["id", gen_blockId],
+            ["base", false],
+            ["studs", false],
+            ["size", size],
+            ["align", align],
+            ["offset", offset],
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
+        ]
+    ) {
+        for (i = [0 : numberOfSamples - 1]) {
+            gen_part_sample = "sample";
+            gen_group_sample = gen_part_sample;
+            gen_ns_sample = gen_part_sample;
+            mb_block(
+                config = config,
+                settings = [
+                    ["id", mb_block_id(gen_blockId, gen_part_sample)],
+                    ["render", mb_group_render(gen_renderGroups, gen_group_sample)],
+                    ["align", "ccs"],
+                    ["size", [2, 2, 1]],
+                    ["studs", false],
+                    ["rotation", [180, 0, 0]],
+                    ["tubeDiameterAdjustment", (round((valueStart + (i * valueStep)) * 10) / 10)],
+                    ["baseCrop", [["x-", -0.5], ["x+", -0.5], ["y-", -0.5], ["y+", -0.5]]],
+                    ["baseWallThickness", 0],
+                    ["offset", mb_assembly_offset([(2 * (i - floor((0.5 * numberOfSamples)))), 0, -0.5], gen_assembly, gen_renderGroups, gen_group_sample)]
+                ]
+            );
+        }
+    }
+}
+
+module mb__com__machineblocks__bml__calibration__Calibrator__PinDiameter(config = undef, settings = undef) {
+    numberOfSamples = mb_param(config, settings, "numberOfSamples", 5);
+    valueStart = mb_param(config, settings, "valueStart", -0.2);
+    valueStep = mb_param(config, settings, "valueStep", 0.1);
+    gen_blockId = mb_param_id(config, settings, "com.machineblocks.bml.calibration.Calibrator.PinDiameter");
+    align = mb_param_align(config, settings);
+    offset = mb_param_offset(config, settings);
+    direction = mb_param_direction(config, settings);
+    alignChildren = mb_param_alignChildren(config, settings);
+    render = mb_param_render(config, settings);
+    gen_parts = [
+    ["sample", [2, 1, 1], "west", [0, 0, 0]]
+    ];
+    size = mb_parts_total_size(gen_parts);
+    gen_assembly = mb_assembly(config, settings, size, direction);
+    gen_renderGroups = mb_param_renderGroups(config, settings);
+    mb_block(
+        config = config,
+        settings = [
+            ["id", gen_blockId],
+            ["base", false],
+            ["studs", false],
+            ["size", size],
+            ["align", align],
+            ["offset", offset],
+            ["direction", direction],
+            ["alignChildren", alignChildren],
+            ["render", render]
+        ]
+    ) {
+        for (i = [0 : numberOfSamples - 1]) {
+            gen_part_sample = "sample";
+            gen_group_sample = gen_part_sample;
+            gen_ns_sample = gen_part_sample;
+            mb_block(
+                config = config,
+                settings = [
+                    ["id", mb_block_id(gen_blockId, gen_part_sample)],
+                    ["render", mb_group_render(gen_renderGroups, gen_group_sample)],
+                    ["align", "ccs"],
+                    ["size", [2, 1, 1]],
+                    ["studs", false],
+                    ["rotation", [180, 0, 0]],
+                    ["pinDiameterAdjustment", (round((valueStart + (i * valueStep)) * 10) / 10)],
+                    ["baseCrop", [["x-", -0.5], ["x+", -0.5]]],
+                    ["baseWallThickness", 0],
+                    ["offset", mb_assembly_offset([(2 * (i - floor((0.5 * numberOfSamples)))), 0, -0.5], gen_assembly, gen_renderGroups, gen_group_sample)]
+                ]
+            );
+        }
+    }
+}
+
 /* Optional Helper Modules */
 /* Optional Global Functions */
+// com.machineblocks.bml.calibration.Calibrator.Utils.formatValue
+// Main function — name matches capability name, compiler adds block FQN prefix
+function mb__com__machineblocks__bml__calibration__Calibrator__Utils__formatValue(x) =
+    mb__com__machineblocks__bml__calibration__Calibrator__Utils__replaceZeroDot(str((round(x * 10) / 10)));
+
+// Helper functions — compiler adds block FQN prefix to all names
+function mb__com__machineblocks__bml__calibration__Calibrator__Utils__replaceZeroDot(s, i = 0) =
+    (i >= len(s) - 1) ? s :
+    (s[i] == "0" && s[i + 1] == ".")
+        ? str(mb__com__machineblocks__bml__calibration__Calibrator__Utils__strPrefix(s, i), ".", mb__com__machineblocks__bml__calibration__Calibrator__Utils__replaceZeroDot(mb__com__machineblocks__bml__calibration__Calibrator__Utils__strSuffix(s, i + 2), 0))
+        : mb__com__machineblocks__bml__calibration__Calibrator__Utils__replaceZeroDot(s, i + 1);
+
+function mb__com__machineblocks__bml__calibration__Calibrator__Utils__strPrefix(s, k, i = 0) =
+    (i >= k) ? "" : str(s[i], mb__com__machineblocks__bml__calibration__Calibrator__Utils__strPrefix(s, k, i + 1));
+
+function mb__com__machineblocks__bml__calibration__Calibrator__Utils__strSuffix(s, k, i = 0) =
+    (k + i >= len(s)) ? "" : str(s[k + i], mb__com__machineblocks__bml__calibration__Calibrator__Utils__strSuffix(s, k, i + 1));

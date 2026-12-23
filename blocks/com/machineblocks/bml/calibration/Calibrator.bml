@@ -191,11 +191,11 @@
         <_parts override="true">
           <composition>
             <!--Base strip: centered at row position-->
-            <mbcore:NativeBlock bml:id="strip" size="${ {x: 2 * numberOfSamples + 1, y: 1, z: 1} }" sizeMod="{zPos:-0.5}" baseCutoutType="None" studs="false" baseAdjustment="{yNeg:0.11,yPos:0.11}" />
+            <mbcore:NativeBlock bml:id="strip" align="ccs" size="${ {x: 2 * numberOfSamples + 1, y: 1, z: 1} }" sizeMod="{zPos:-0.5}" baseCutoutType="None" studs="false" baseAdjustment="{yNeg:0.11,yPos:0.11}" />
             <!--Label block: 1 stud above base strip-->
-            <mbcore:NativeBlock bml:id="label" size="${ {x: labelSize, y: 1, z: 1} }" sizeMod="{zPos:-0.5}" offset="{x:0,y:1,z:0}" text="${ label }" textFont="${ font }" textSize="${ fontSize }" textFace="ZPos" textDepth="-0.25" baseCutoutType="None" studs="false" baseAdjustment="{yNeg:0.11,yPos:0.11}" />
+            <mbcore:NativeBlock bml:id="label" align="ccs" size="${ {x: labelSize, y: 1, z: 1} }" sizeMod="{zPos:-0.5}" offset="{x:0,y:1,z:0}" text="${ label }" textFont="${ font }" textSize="${ fontSize }" textFace="ZPos" textDepth="-0.25" baseCutoutType="None" studs="false" baseAdjustment="{yNeg:0.11,yPos:0.11}" />
             <!--Value label blocks: 1 stud below base strip, one per sample-->
-            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" size="{x:1,y:1,z:1}" sizeMod="{zPos:-0.5}" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: -1, z: 0} }" text="${ @utils.formatValue(valueStart + i * valueStep) }" textFont="${ font }" textSize="${ fontSize }" textFace="ZPos" textDepth="0.25" baseCutoutType="None" studs="false" />
+            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" align="ccs" size="{x:1,y:1,z:1}" sizeMod="{zPos:-0.5}" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: -1, z: 0} }" text="${ @utils.formatValue(valueStart + i * valueStep) }" textFont="${ font }" textSize="${ fontSize }" textFace="ZPos" textDepth="0.25" baseCutoutType="None" studs="false" />
           </composition>
         </_parts>
       </aggregations>
@@ -224,7 +224,7 @@
       <aggregations>
         <_parts override="true">
           <composition>
-            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" size="{x:1,y:1,z:0.4}" baseCutoutType="None" studDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: 0.5} }" />
+            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" align="ccs" size="{x:1,y:1,z:0.4}" baseCutoutType="None" studDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: 0.5} }" />
           </composition>
         </_parts>
       </aggregations>
@@ -253,7 +253,7 @@
       <aggregations>
         <_parts override="true">
           <composition>
-            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" size="{x:1,y:1,z:1}" studs="false" rotation="{x:180,y:0,z:0}" baseWallThicknessAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" topPlateHelpers="false" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
+            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" align="ccs" size="{x:1,y:1,z:1}" studs="false" rotation="{x:180,y:0,z:0}" baseWallThicknessAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" topPlateHelpers="false" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
           </composition>
         </_parts>
       </aggregations>
@@ -282,7 +282,7 @@
       <aggregations>
         <_parts override="true">
           <composition>
-            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" size="{x:2,y:2,z:1}" studs="false" rotation="{x:180,y:0,z:0}" tubeDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" baseCrop="{xNeg:-0.5,xPos:-0.5,yNeg:-0.5,yPos:-0.5}" baseWallThickness="0" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
+            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" align="ccs" size="{x:2,y:2,z:1}" studs="false" rotation="{x:180,y:0,z:0}" tubeDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" baseCrop="{xNeg:-0.5,xPos:-0.5,yNeg:-0.5,yPos:-0.5}" baseWallThickness="0" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
           </composition>
         </_parts>
       </aggregations>
@@ -310,7 +310,7 @@
       <aggregations>
         <_parts override="true">
           <composition>
-            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" size="{x:2,y:1,z:1}" studs="false" rotation="{x:180,y:0,z:0}" pinDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" baseCrop="{xNeg:-0.5,xPos:-0.5}" baseWallThickness="0" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
+            <mbcore:NativeBlock bml:each="i : ${ numberOfSamples }" bml:id="sample" align="ccs" size="{x:2,y:1,z:1}" studs="false" rotation="{x:180,y:0,z:0}" pinDiameterAdjustment="${ #math.round_n(valueStart + i * valueStep, 1) }" baseCrop="{xNeg:-0.5,xPos:-0.5}" baseWallThickness="0" offset="${ {x: 2 * (i - #math.floor(0.5 * numberOfSamples)), y: 0, z: -0.5} }" />
           </composition>
         </_parts>
       </aggregations>

@@ -53,7 +53,7 @@
   <aggregations>
     <_parts override="true">
       <composition>
-        <mbcore:NativeBlock bml:each="i : ${ columns * rows }" bml:with="x=${ #math.floor(i / rows) },y=${ i - #math.floor(i / rows) * rows }" bml:id="brick" size="${ blockSize }" offset="${ {x: x * blockSize.x, y: y * blockSize.y, z: 0} }" baseColor="${ colorA }" connectors="false" />
+        <mbcore:NativeBlock bml:each="i : ${ columns * rows }" bml:with="x=${ #math.floor(i / rows) },y=${ i - #math.floor(i / rows) * rows }" bml:id="brick" size="${ blockSize }" offset="${ {x: x * blockSize.x, y: y * blockSize.y, z: 0} }" baseColor="${ (x + y) % 2 == 0 ? colorA : colorB }" connectors="${ #lists.concat(x > 0 ? [{face: XNeg, axis: Z, gender: Female}] : [], x &lt; columns - 1 ? [{face: XPos, axis: Z, gender: Male}] : [], y > 0 ? [{face: YNeg, axis: Z, gender: Female}] : [], y &lt; rows - 1 ? [{face: YPos, axis: Z, gender: Male}] : []) }" />
       </composition>
     </_parts>
   </aggregations>
