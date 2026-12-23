@@ -1,0 +1,42 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "Brick 1x1": {
+      "size": "[1, 1, 3]"
+    },
+    "Brick 2x4": {
+      "size": "[2, 4, 3]"
+    },
+    "Brick 4x4": {
+      "size": "[4, 4, 3]"
+    },
+    "Red": {
+      "baseColor": "#D65745"
+    },
+    "Blue": {
+      "baseColor": "#5296D5"
+    },
+    "Midnight Blue": {
+      "baseColor": "#303D4E"
+    },
+    "Brick 1x1 Red": {
+      "size": "[1, 1, 3]",
+      "baseColor": "#D65745"
+    },
+    "Brick 2x4 Blue": {
+      "size": "[2, 4, 3]",
+      "baseColor": "#5296D5"
+    },
+    "Brick 1x1 Red MB": {
+      "size": "[1, 1, 3]",
+      "baseColor": "#D65745",
+      "text": "MB",
+      "textColor": "#EDF0F1"
+    },
+    "Brick 2x4 Special": {
+      "size": "[2, 4, 3]",
+      "baseColor": "#303D4E",
+      "textColor": "#EDF0F1"
+    }
+  }
+}

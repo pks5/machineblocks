@@ -1,0 +1,2 @@
+This folder contains old SCAD files used for development. 
+This folder will be removed in future versions.

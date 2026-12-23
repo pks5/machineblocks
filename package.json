@@ -29,6 +29,6 @@
     },
     "devDependencies": {
         "@blockml/cli": "^0.9.21",
-        "@machineblocks/cli": "^0.3.2"
+        "@machineblocks/cli": "^0.3.3"
     }
 }
