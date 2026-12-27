@@ -33,3 +33,5 @@ The compiler takes the installed npm package by default. Point `mbLibPath` in th
 ## License
 
 [Apache License 2.0](LICENSE)
+
+The icons `pattern/*-solid-full.svg` are from [Font Awesome Free](https://fontawesome.com/license/free) and stay under their own license, CC BY 4.0. Keep the attribution comment inside those files.
