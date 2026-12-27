@@ -1,0 +1,15 @@
+<v3:README xmlns="http://blockml.org/bml"
+  xmlns:v3="com.machineblocks.bml.scadlib.v3"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:ReadMe
+  </baseType>
+  <is>
+    Reading entry for the com.machineblocks.bml.scadlib.v3t project library
+  </is>
+  <documentation>
+    This is the project library for com.machineblocks.bml.scadlib.v3t. Start here, then add types with `blockml new`. Domain vocabulary and project-specific rules live in this library.
+  </documentation>
+</v3:README>

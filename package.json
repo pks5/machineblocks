@@ -15,5 +15,17 @@
     "pattern",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "blockml": {
+    "library": "./blocks/com/machineblocks/bml/scadlib/v3/Library.bml"
+  },
+  "dependencies": {
+    "@blockml/core": "^1.4.7",
+    "@machineblocks/core": "^3.0.2"
+  },
+  "devDependencies": {
+    "@blockml/cli": "^0.9.22",
+    "@machineblocks/cli": "^3.0.3",
+    "@machineblocks/render-target": "^3.0.3"
+  }
 }

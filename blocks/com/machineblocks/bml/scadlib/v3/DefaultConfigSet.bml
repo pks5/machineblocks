@@ -1,0 +1,19 @@
+<v3:DefaultConfigSet xmlns="http://blockml.org/bml"
+  xmlns:core="com.machineblocks.bml.core"
+  xmlns:v3="com.machineblocks.bml.scadlib.v3"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation">
+
+  <baseType>
+    core:ConfigSet
+  </baseType>
+  <is>
+    A default config profile set
+  </is>
+  <aggregations>
+    <profiles override="true">
+      <composition>
+        <core:ConfigProfile bml:id="default" name="default" />
+      </composition>
+    </profiles>
+  </aggregations>
+</v3:DefaultConfigSet>

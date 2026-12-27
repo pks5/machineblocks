@@ -1,0 +1,33 @@
+<v3:Library xmlns="http://blockml.org/bml"
+  xmlns:mb="com.machineblocks.bml"
+  xmlns:v3="com.machineblocks.bml.scadlib.v3"
+  xmlns:blockml="org.blockml.bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:core="org.blockml.bml.core">
+
+  <baseType>
+    core:BlockLibrary
+  </baseType>
+  <is>
+    The com.machineblocks.bml.scadlib.v3t project library catalog
+  </is>
+  <version>
+    0.1.0
+  </version>
+  <documentation>
+    Project library for com.machineblocks.bml.scadlib.v3t. Membership is the nearest Library.bml at the same package level or above; search stops one level below the source folder.
+  </documentation>
+  <aggregations>
+    <readMe override="true" type="core:ReadMe">
+      <composition>
+        <v3:README />
+      </composition>
+    </readMe>
+    <dependencies override="true" type="core:BlockLibrary[]">
+      <composition>
+        <blockml:Library />
+        <mb:Library />
+      </composition>
+    </dependencies>
+  </aggregations>
+</v3:Library>
