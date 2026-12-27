@@ -11,6 +11,7 @@
     "url": "https://github.com/pks5/machineblocks.git"
   },
   "files": [
+    "blocks",
     "lib",
     "pattern",
     "README.md",
