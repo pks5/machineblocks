@@ -17,7 +17,12 @@
     "LICENSE"
   ],
   "blockml": {
-    "library": "./blocks/com/machineblocks/bml/scadlib/v3/Library.bml"
+    "library": "./blocks/com/machineblocks/bml/scadlib/v3/Library.bml",
+    "targets": {
+      "machineblocks-v3-scad": {
+        "mbLibPath": "."
+      }
+    }
   },
   "dependencies": {
     "@blockml/core": "^1.4.7",

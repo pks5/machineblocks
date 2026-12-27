@@ -1,0 +1,64 @@
+<!--MachineBlocks.com Block File
+
+  Name: BaseAdjustment
+  Filename: BaseAdjustment.bml
+  FQN: com.machineblocks.bml.scadlib.v3.examples.BaseAdjustment
+
+  Copyright (c) 2022 - 2025 Jan Philipp Knoeller <pk@pksoftware.de>
+
+  Published under license:
+  Apache License 2.0 (SPDX-License-Identifier: Apache-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0-->
+<examples:BaseAdjustment xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:type="org.blockml.bml.type"
+  xmlns:unit="org.blockml.bml.unit"
+  xmlns:mbcore="com.machineblocks.bml.core"
+  xmlns:examples="com.machineblocks.bml.scadlib.v3.examples"
+  xmlns:mbt="com.machineblocks.bml.type">
+
+  <baseType>
+    mbcore:CompositeBlock
+  </baseType>
+  <is>
+    A four-part plate with seam overlap
+  </is>
+  <documentation>
+    Composite equivalent of the SCAD example BaseAdjustment. Four NativeBlock
+    quadrants fill one bounding box. Internal seams get a small positive
+    baseAdjustment so the parts overlap when the render target unions them.
+  </documentation>
+  <properties>
+    <size type="mbt:SizeXYZ">
+      <value>{x:8,y:8,z:1}</value>
+    </size>
+    <direction type="mbt:Direction">
+      <value>West</value>
+    </direction>
+    <seamOverlap type="type:Decimal(unit:Millimeter)">
+      <value>0.01</value>
+    </seamOverlap>
+    <colorP1 type="type:Color">
+      <value>#55AB68</value>
+    </colorP1>
+    <colorP2 type="type:Color">
+      <value>#5296D5</value>
+    </colorP2>
+    <colorP3 type="type:Color">
+      <value>#EAC645</value>
+    </colorP3>
+    <colorP4 type="type:Color">
+      <value>#D65745</value>
+    </colorP4>
+  </properties>
+  <aggregations>
+    <_parts override="true">
+      <composition>
+        <mbcore:NativeBlock bml:id="p1" size="${ {x: size.x / 2, y: size.y / 2, z: size.z} }" offset="${ {x: 0, y: 0, z: 0} }" direction="${ direction }" baseColor="${ colorP1 }" baseAdjustment="${ {xNeg: 0, xPos: seamOverlap, yNeg: 0, yPos: seamOverlap, zNeg: 0, zPos: 0} }" />
+        <mbcore:NativeBlock bml:id="p2" size="${ {x: size.x / 2, y: size.y / 2, z: size.z} }" offset="${ {x: size.x / 2, y: 0, z: 0} }" direction="${ direction }" baseColor="${ colorP2 }" baseAdjustment="${ {xNeg: seamOverlap, xPos: 0, yNeg: 0, yPos: seamOverlap, zNeg: 0, zPos: 0} }" />
+        <mbcore:NativeBlock bml:id="p3" size="${ {x: size.x / 2, y: size.y / 2, z: size.z} }" offset="${ {x: 0, y: size.y / 2, z: 0} }" direction="${ direction }" baseColor="${ colorP3 }" baseAdjustment="${ {xNeg: 0, xPos: seamOverlap, yNeg: seamOverlap, yPos: 0, zNeg: 0, zPos: 0} }" />
+        <mbcore:NativeBlock bml:id="p4" size="${ {x: size.x / 2, y: size.y / 2, z: size.z} }" offset="${ {x: size.x / 2, y: size.y / 2, z: 0} }" direction="${ direction }" baseColor="${ colorP4 }" baseAdjustment="${ {xNeg: seamOverlap, xPos: 0, yNeg: seamOverlap, yPos: 0, zNeg: 0, zPos: 0} }" />
+      </composition>
+    </_parts>
+  </aggregations>
+</examples:BaseAdjustment>

@@ -1,0 +1,60 @@
+<!--MachineBlocks.com Block File
+
+  Name: FlatPyramid
+  Filename: FlatPyramid.bml
+  FQN: com.machineblocks.bml.scadlib.v3.examples.FlatPyramid
+
+  Copyright (c) 2022 - 2025 Jan Philipp Knoeller <pk@pksoftware.de>
+
+  Published under license:
+  Apache License 2.0 (SPDX-License-Identifier: Apache-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0-->
+<examples:FlatPyramid xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:type="org.blockml.bml.type"
+  xmlns:unit="org.blockml.bml.unit"
+  xmlns:mbcore="com.machineblocks.bml.core"
+  xmlns:examples="com.machineblocks.bml.scadlib.v3.examples"
+  xmlns:mbt="com.machineblocks.bml.type">
+
+  <baseType>
+    mbcore:CompositeBlock
+  </baseType>
+  <is>
+    A stepped pyramid of sloped bricks
+  </is>
+  <documentation>
+    Composite equivalent of the SCAD example FlatPyramid. Each row has one brick
+    fewer than the row below. End bricks of a row slope inward. Internal contacts
+    get a small positive baseAdjustment so neighboring bricks overlap.
+    The nested SCAD loops are flattened to one `each` over `bottomCount × bottomCount`.
+    `bml:if` keeps only the bricks that belong to the current row.
+  </documentation>
+  <properties>
+    <brickSize type="mbt:SizeXYZ">
+      <value>{x:4,y:2,z:1}</value>
+    </brickSize>
+    <bottomCount type="type:Integer">
+      <value>7</value>
+    </bottomCount>
+    <seamOverlap type="type:Decimal(unit:Millimeter)">
+      <value>0.01</value>
+    </seamOverlap>
+    <size type="mbt:SizeXYZ">
+      <value>${ {x: brickSize.x * bottomCount, y: brickSize.y, z: brickSize.z * bottomCount} }</value>
+    </size>
+    <colorA type="type:Color">
+      <value>#55AB68</value>
+    </colorA>
+    <colorB type="type:Color">
+      <value>#303D4E</value>
+    </colorB>
+  </properties>
+  <aggregations>
+    <_parts override="true">
+      <composition>
+        <mbcore:NativeBlock bml:each="k : ${ bottomCount * bottomCount }" bml:with="row=${ #math.floor(k / bottomCount) },i=${ k - #math.floor(k / bottomCount) * bottomCount },rowCount=${ bottomCount - row },rowOffsetX=${ row * brickSize.x / 2 }" bml:if="${ i &lt; rowCount }" bml:id="brick" size="${ brickSize }" slope="${ {xNeg: i == 0 ? 0.5 * brickSize.x : 0, xPos: i == rowCount - 1 ? 0.5 * brickSize.x : 0, yNeg: 0, yPos: 0} }" offset="${ {x: rowOffsetX + i * brickSize.x, y: 0, z: row * brickSize.z} }" baseColor="${ (row + i) % 2 == 0 ? colorA : colorB }" baseAdjustment="${ {xNeg: i > 0 ? seamOverlap : 0, xPos: i &lt; rowCount - 1 ? seamOverlap : 0, yNeg: 0, yPos: 0, zNeg: row > 0 ? seamOverlap : 0, zPos: row &lt; bottomCount - 1 ? seamOverlap : 0} }" />
+      </composition>
+    </_parts>
+  </aggregations>
+</examples:FlatPyramid>

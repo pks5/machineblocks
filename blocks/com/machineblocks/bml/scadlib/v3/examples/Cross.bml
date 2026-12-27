@@ -1,0 +1,122 @@
+<!--MachineBlocks.com Block File
+
+  Name: Cross / Corner Brick
+  Filename: Cross.bml
+  FQN: com.machineblocks.bml.scadlib.v3.examples.Cross
+
+  Copyright (c) 2022 - 2025 Jan Philipp Knoeller <pk@pksoftware.de>
+
+  Published under license:
+  Apache License 2.0 (SPDX-License-Identifier: Apache-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0-->
+<examples:Cross xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:type="org.blockml.bml.type"
+  xmlns:mbcore="com.machineblocks.bml.core"
+  xmlns:examples="com.machineblocks.bml.scadlib.v3.examples"
+  xmlns:mbt="com.machineblocks.bml.type"
+  xmlns:mbunit="com.machineblocks.bml.unit">
+
+  <baseType>
+    mbcore:CompositeBlock
+  </baseType>
+  <is>
+    An overlapping corner brick
+  </is>
+  <documentation>
+    Composite equivalent of the SCAD example Cross. Two NativeBlock arms cross
+    inside one bounding box. Each arm opens a base wall gap where the other arm
+    passes through, and each arm carries the slope of the SCAD original.
+  </documentation>
+  <properties>
+    <studs type="type:Boolean">
+      <value>true</value>
+    </studs>
+    <size type="mbt:SizeXYZ">
+      <value>{x:4,y:4,z:3}</value>
+    </size>
+    <brick1SizeY type="type:Integer">
+      <documentation>
+        Brick 1 size in Y-direction (grid units).
+      </documentation>
+      <value>2</value>
+    </brick1SizeY>
+    <brick2SizeX type="type:Integer">
+      <documentation>
+        Brick 2 size in X-direction (grid units).
+      </documentation>
+      <value>2</value>
+    </brick2SizeX>
+    <brick1OffsetY type="type:Integer">
+      <documentation>
+        Brick 1 offset in Y-direction (grid units).
+      </documentation>
+      <value>0</value>
+    </brick1OffsetY>
+    <brick2OffsetX type="type:Integer">
+      <documentation>
+        Brick 2 offset in X-direction (grid units).
+      </documentation>
+      <value>0</value>
+    </brick2OffsetX>
+    <baseCutoutType type="mbt:BaseCutout">
+      <value>Standard</value>
+    </baseCutoutType>
+    <pillars type="type:Boolean">
+      <value>true</value>
+    </pillars>
+    <baseReliefCut type="type:Boolean">
+      <value>false</value>
+    </baseReliefCut>
+    <baseReliefCutHeight type="type:Decimal(mbunit:MBU)">
+      <value>0.4</value>
+    </baseReliefCutHeight>
+    <baseReliefCutThickness type="type:Decimal(mbunit:MBU)">
+      <value>0.4</value>
+    </baseReliefCutThickness>
+    <grille type="mbt:Grille">
+      <value>None</value>
+    </grille>
+    <grilleInverted type="type:Boolean">
+      <value>false</value>
+    </grilleInverted>
+    <grilleDepth type="type:Decimal(mbunit:MBU)">
+      <value>1</value>
+    </grilleDepth>
+    <grilleCount type="type:Integer">
+      <value>5</value>
+    </grilleCount>
+    <studShift type="type:Boolean">
+      <value>false</value>
+    </studShift>
+    <studType type="mbt:StudType">
+      <value>Solid</value>
+    </studType>
+    <studPadding type="mbt:FaceMapXY(type:Decimal(mbunit:GridUnitXY))">
+      <value>{xNeg:0.2,xPos:0.2,yNeg:0.2,yPos:0.2}</value>
+    </studPadding>
+    <studBaseOverlap type="type:Decimal(mbunit:MBU)">
+      <value>0.25</value>
+    </studBaseOverlap>
+    <baseColor type="type:Color">
+      <value>#EAC645</value>
+    </baseColor>
+    <surfacePattern type="type:Boolean.False | type:FilePath">
+      <value>false</value>
+    </surfacePattern>
+    <surfacePatternScale type="type:Decimal">
+      <value>0.2</value>
+    </surfacePatternScale>
+    <studIcon type="type:Boolean.False | type:FilePath">
+      <value>false</value>
+    </studIcon>
+  </properties>
+  <aggregations>
+    <_parts override="true">
+      <composition bml:with="b1SizeY=${ #math.min(size.y, brick1SizeY) },b1OffsetY=${ #math.min(size.y - b1SizeY, brick1OffsetY) },b2SizeX=${ #math.min(size.x, brick2SizeX) },b2OffsetX=${ #math.min(size.x - brick2SizeX, brick2OffsetX) }">
+        <mbcore:NativeBlock bml:id="brick1" size="${ {x: size.x, y: b1SizeY, z: size.z} }" offset="${ {x: 0, y: b1OffsetY, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: Y, pos: b2OffsetX, len: b2SizeX}] }" slope="${ {xNeg: 0, xPos: 0, yNeg: 1, yPos: 1} }" />
+        <mbcore:NativeBlock bml:id="brick2" size="${ {x: b2SizeX, y: size.y, z: size.z} }" offset="${ {x: b2OffsetX, y: 0, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: X, pos: b1OffsetY, len: b1SizeY}] }" slope="${ {xNeg: 0, xPos: 1, yNeg: 0, yPos: 0} }" />
+      </composition>
+    </_parts>
+  </aggregations>
+</examples:Cross>

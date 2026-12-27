@@ -1,0 +1,57 @@
+<!--MachineBlocks.com Block File
+
+  Name: Connector
+  Filename: Connector.bml
+  FQN: com.machineblocks.bml.scadlib.v3.examples.Connector
+
+  Copyright (c) 2022 - 2025 Jan Philipp Knoeller <pk@pksoftware.de>
+
+  Published under license:
+  Apache License 2.0 (SPDX-License-Identifier: Apache-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0-->
+<examples:Connector xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:type="org.blockml.bml.type"
+  xmlns:mbcore="com.machineblocks.bml.core"
+  xmlns:examples="com.machineblocks.bml.scadlib.v3.examples"
+  xmlns:mbt="com.machineblocks.bml.type">
+
+  <baseType>
+    mbcore:CompositeBlock
+  </baseType>
+  <is>
+    A brick grid joined by side connectors
+  </is>
+  <documentation>
+    Composite equivalent of the SCAD example Connector. A columns × rows grid of
+    NativeBlock children. Neighboring bricks mate with male/female connectors on
+    the shared faces. Outer size is derived from columns, rows, and blockSize.
+  </documentation>
+  <properties>
+    <columns type="type:Integer">
+      <value>5</value>
+    </columns>
+    <rows type="type:Integer">
+      <value>4</value>
+    </rows>
+    <blockSize type="mbt:SizeXYZ">
+      <value>{x:4,y:2,z:3}</value>
+    </blockSize>
+    <size type="mbt:SizeXYZ">
+      <value>${ {x: blockSize.x * columns, y: blockSize.y * rows, z: blockSize.z} }</value>
+    </size>
+    <colorA type="type:Color">
+      <value>#55AB68</value>
+    </colorA>
+    <colorB type="type:Color">
+      <value>#303D4E</value>
+    </colorB>
+  </properties>
+  <aggregations>
+    <_parts override="true">
+      <composition>
+        <mbcore:NativeBlock bml:each="i : ${ columns * rows }" bml:with="x=${ #math.floor(i / rows) },y=${ i - #math.floor(i / rows) * rows }" bml:id="brick" size="${ blockSize }" offset="${ {x: x * blockSize.x, y: y * blockSize.y, z: 0} }" baseColor="${ (x + y) % 2 == 0 ? colorA : colorB }" connectors="${ #lists.concat(x > 0 ? [{face: XNeg, axis: Z, gender: Female}] : [], x &lt; columns - 1 ? [{face: XPos, axis: Z, gender: Male}] : [], y > 0 ? [{face: YNeg, axis: Z, gender: Female}] : [], y &lt; rows - 1 ? [{face: YPos, axis: Z, gender: Male}] : []) }" />
+      </composition>
+    </_parts>
+  </aggregations>
+</examples:Connector>

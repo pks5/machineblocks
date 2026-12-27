@@ -1,0 +1,103 @@
+<!--MachineBlocks.com Block File
+
+  Name: Frame
+  Filename: Frame.bml
+  FQN: com.machineblocks.bml.scadlib.v3.examples.Frame
+
+  Copyright (c) 2022 - 2025 Jan Philipp Knoeller <pk@pksoftware.de>
+
+  Published under license:
+  Apache License 2.0 (SPDX-License-Identifier: Apache-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0-->
+<examples:Frame xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
+  xmlns:type="org.blockml.bml.type"
+  xmlns:mbcore="com.machineblocks.bml.core"
+  xmlns:examples="com.machineblocks.bml.scadlib.v3.examples"
+  xmlns:mbt="com.machineblocks.bml.type"
+  xmlns:mbunit="com.machineblocks.bml.unit">
+
+  <baseType>
+    mbcore:CompositeBlock
+  </baseType>
+  <is>
+    A rectangular brick frame
+  </is>
+  <documentation>
+    Composite equivalent of the SCAD example Frame. Four NativeBlock bars form
+    the outer rectangle. Each bar opens base wall gaps where it meets a
+    neighboring bar, so the underside stays grid-compatible.
+  </documentation>
+  <properties>
+    <size type="mbt:SizeXYZ">
+      <value>{x:6,y:6,z:3}</value>
+    </size>
+    <frameThickness type="type:Integer">
+      <value>1</value>
+    </frameThickness>
+    <baseCutoutType type="mbt:BaseCutout">
+      <value>Standard</value>
+    </baseCutoutType>
+    <pillars type="type:Boolean">
+      <value>true</value>
+    </pillars>
+    <baseReliefCut type="type:Boolean">
+      <value>false</value>
+    </baseReliefCut>
+    <baseReliefCutHeight type="type:Decimal(mbunit:MBU)">
+      <value>0.4</value>
+    </baseReliefCutHeight>
+    <baseReliefCutThickness type="type:Decimal(mbunit:MBU)">
+      <value>0.4</value>
+    </baseReliefCutThickness>
+    <grille type="mbt:Grille">
+      <value>None</value>
+    </grille>
+    <grilleInverted type="type:Boolean">
+      <value>false</value>
+    </grilleInverted>
+    <grilleDepth type="type:Decimal(mbunit:MBU)">
+      <value>1</value>
+    </grilleDepth>
+    <grilleCount type="type:Integer">
+      <value>5</value>
+    </grilleCount>
+    <studs type="type:Boolean">
+      <value>true</value>
+    </studs>
+    <studShift type="type:Boolean">
+      <value>false</value>
+    </studShift>
+    <studType type="mbt:StudType">
+      <value>Solid</value>
+    </studType>
+    <studPadding type="mbt:FaceMapXY(type:Decimal(mbunit:GridUnitXY))">
+      <value>{xNeg:0.2,xPos:0.2,yNeg:0.2,yPos:0.2}</value>
+    </studPadding>
+    <studBaseOverlap type="type:Decimal(mbunit:MBU)">
+      <value>0.25</value>
+    </studBaseOverlap>
+    <baseColor type="type:Color">
+      <value>#EAC645</value>
+    </baseColor>
+    <surfacePattern type="type:Boolean.False | type:FilePath">
+      <value>false</value>
+    </surfacePattern>
+    <surfacePatternScale type="type:Decimal">
+      <value>0.2</value>
+    </surfacePatternScale>
+    <studIcon type="type:Boolean.False | type:FilePath">
+      <value>false</value>
+    </studIcon>
+  </properties>
+  <aggregations>
+    <_parts override="true">
+      <composition bml:with="t=${ #math.max(1, #math.min(frameThickness, #math.min(size.x, size.y) / 2)) }">
+        <mbcore:NativeBlock bml:id="bottom" size="${ {x: size.x, y: t, z: size.z} }" offset="${ {x: 0, y: 0, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: YPos, pos: 0, len: t}, {face: YPos, pos: size.x - t, len: t}] }" />
+        <mbcore:NativeBlock bml:id="top" size="${ {x: size.x, y: t, z: size.z} }" offset="${ {x: 0, y: size.y - t, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: YNeg, pos: 0, len: t}, {face: YNeg, pos: size.x - t, len: t}] }" />
+        <mbcore:NativeBlock bml:id="left" size="${ {x: t, y: size.y, z: size.z} }" offset="${ {x: 0, y: 0, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: XPos, pos: 0, len: t}, {face: XPos, pos: size.y - t, len: t}] }" />
+        <mbcore:NativeBlock bml:id="right" size="${ {x: t, y: size.y, z: size.z} }" offset="${ {x: size.x - t, y: 0, z: 0} }" baseCutoutType="${ baseCutoutType }" pillars="${ pillars }" reliefCut="${ baseReliefCut }" reliefCutHeight="${ baseReliefCutHeight }" reliefCutThickness="${ baseReliefCutThickness }" grille="${ grille }" grilleInverted="${ grilleInverted }" grilleDepth="${ grilleDepth }" grilleCount="${ grilleCount }" studs="${ studs }" studShift="${ studShift }" studType="${ studType }" studPadding="${ studPadding }" studBaseOverlap="${ studBaseOverlap }" baseColor="${ baseColor }" surfacePattern="${ surfacePattern }" surfacePatternScale="${ surfacePatternScale }" studIcon="${ studIcon }" baseWallGaps="${ [{face: XNeg, pos: 0, len: t}, {face: XNeg, pos: size.y - t, len: t}] }" />
+      </composition>
+    </_parts>
+  </aggregations>
+</examples:Frame>

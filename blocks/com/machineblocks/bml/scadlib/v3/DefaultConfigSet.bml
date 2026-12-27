@@ -1,7 +1,12 @@
+<!--MachineBlocks.com Block File
+
+  Name: DefaultConfigSet
+  Filename: DefaultConfigSet.bml
+  FQN: com.machineblocks.bml.scadlib.v3.DefaultConfigSet-->
 <v3:DefaultConfigSet xmlns="http://blockml.org/bml"
+  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation"
   xmlns:core="com.machineblocks.bml.core"
-  xmlns:v3="com.machineblocks.bml.scadlib.v3"
-  xmlns:bml="org.blockml.bml.annotation.BmlAnnotation">
+  xmlns:v3="com.machineblocks.bml.scadlib.v3">
 
   <baseType>
     core:ConfigSet
@@ -9,10 +14,16 @@
   <is>
     A default config profile set
   </is>
+  <documentation>
+    ConfigSet for the SCAD library examples. Profiles match the hand-written
+    DefaultConfigSet.scad: fine and standard. The customizer selects a profile
+    by its bml:id.
+  </documentation>
   <aggregations>
     <profiles override="true">
       <composition>
-        <core:ConfigProfile bml:id="default" name="default" />
+        <core:ConfigProfile bml:id="fine" name="Fine" printerLayerHeight="0.1" printerNozzleDiameter="0.25" studDiameterAdjustment="0.1" />
+        <core:ConfigProfile bml:id="standard" name="Standard" printerLayerHeight="0.2" printerNozzleDiameter="0.4" studDiameterAdjustment="0.8" />
       </composition>
     </profiles>
   </aggregations>
