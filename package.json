@@ -1,34 +1,19 @@
 {
-    "name": "@machineblocks/core",
-    "version": "3.0.0-A11",
-    "description": "The MachineBlocks Core Library",
-    "license": "Apache-2.0",
-    "blockml": {
-        "library": "./blocks/com/machineblocks/bml/Library.bml"
-    },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/pks5/machineblocks.git"
-    },
-    "files": [
-        "blocks",
-        "config",
-        "lib",
-        "pattern",
-        "README.md",
-        "LICENSE"
-    ],
-    "publishConfig": {
-        "access": "public"
-    },
-    "scripts": {
-        "deps:set": "node scripts/deps-set.mjs"
-    },
-    "dependencies": {
-        "@blockml/core": "^1.4.7"
-    },
-    "devDependencies": {
-        "@blockml/cli": "^0.9.22",
-        "@machineblocks/cli": "^0.3.4"
-    }
+  "name": "@machineblocks/scad-library",
+  "version": "3.0.2",
+  "description": "The MachineBlocks V3 OpenSCAD library",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pks5/machineblocks.git"
+  },
+  "files": [
+    "lib",
+    "pattern",
+    "README.md",
+    "LICENSE"
+  ]
 }

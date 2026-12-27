@@ -1,59 +1,34 @@
-# MachineBlocks Core
+# MachineBlocks SCAD Library
 
-This repository is `@machineblocks/core`: the MachineBlocks BML core and the OpenSCAD library that renders it. It exists so those two can be developed together.
+This repository is `@machineblocks/scad-library`: the MachineBlocks V3 OpenSCAD library. It provides `mb_block()` and the modules behind it, and depends on nothing but OpenSCAD.
 
-A project of your own starts from the [V3 Alpha guide](https://machineblocks.com/v3-alpha). This repository is the place to change the core and the library.
-
-## Create a project
-
-The [V3 Alpha guide](https://machineblocks.com/v3-alpha) is the setup for designing bricks: a coding agent, Node.js, and an OpenSCAD development snapshot. In an empty folder, initialize a project with a fully qualified name. The name reverses a domain and includes a `bml` segment. `com.acme.bml.test` is only an example:
-
-```bash
-npx @machineblocks/cli init com.acme.bml.test
-```
-
-Open that folder in the agent and describe the brick. The agent writes the BlockML file, and the MachineBlocks compiler renders the matching OpenSCAD file. Cloning this repository is separate from that setup.
+To design bricks, start from the [V3 Alpha guide](https://machineblocks.com/v3-alpha) instead. There you describe a brick in BlockML, and the MachineBlocks compiler writes the OpenSCAD file that uses this library.
 
 ## What this repository contains
 
-MachineBlocks authors bricks in BML. A compiler renders BML to a target, and OpenSCAD is the reference target: OpenSCAD Desktop turns the generated files into STL or 3MF.
+| Path | Content |
+|---|---|
+| `lib/` | The library. `lib/block.scad` is the entry file. |
+| `pattern/` | SVG files for stud icons and surface patterns. The library imports them relative to `lib/`, so both folders stay side by side. |
+| `scad/` | Example bricks, generated from BlockML. Not part of the npm package. |
 
-This package currently holds both layers:
+## Develop the library
 
-- **BML core** in `blocks/com/machineblocks/bml` — types, native parameters, documentation, and example bricks. BML is the source of truth.
-- **OpenSCAD library** in `lib/` — `mb_block()` and the modules behind it. Compiled bricks under `blocks/com/machineblocks/scad` call this library. The compiler replaces the `bml` segment of a fully qualified name with `scad`.
+Open a file under `scad/` in an OpenSCAD development snapshot, for example `scad/com/machineblocks/bml/examples/Connector.scad`. It uses `lib/block.scad` by relative path, so a change in `lib/` shows up on reload. Node.js, npm, and BlockML are not needed.
 
-The two layers share this repository while OpenSCAD is the only renderer. A further renderer would be its own library, and the BML core would stay separate from it. Work here to change the BML core, change the OpenSCAD library, or add example bricks beside that core.
+The files under `scad/` are generated. Their source is `@machineblocks/core` in the repository [machineblocks-renderer](https://github.com/pks5/machineblocks-renderer). With both repositories checked out side by side, `npm run scad:examples` there rewrites them.
 
-## Compile BML to OpenSCAD
+## Use a checkout in a BlockML project
 
-Examples in this repository are BML files. The MachineBlocks CLI renders them. Node.js 20 or newer is required. From the repository root:
+The compiler takes the installed npm package by default. Point `mbLibPath` in the project's `package.json` at a checkout to compile against it:
 
-```bash
-npm install
-npx machineblocks validate
-npx machineblocks compile com.machineblocks.bml.examples.Connector
+```json
+"blockml": {
+  "targets": {
+    "machineblocks-v3-scad": { "mbLibPath": "../machineblocks" }
+  }
+}
 ```
-
-`validate` checks the model. `compile` renders selected Block and Set types to OpenSCAD under `blocks`, using the `machineblocks-v3-scad` target. The command above writes `blocks/com/machineblocks/scad/examples/Connector.scad`.
-
-A package selector compiles every Block and Set in that package. Quote `*` so the shell leaves it alone:
-
-```bash
-npx machineblocks compile "com.machineblocks.bml.examples.*"
-```
-
-`npx machineblocks compile --help` lists the selector rules and the optional `--source-package` / `--target-package` mapping. Search and inspection stay on `npx blockml`.
-
-## Regenerate AGENTS.md
-
-`AGENTS.md` is generated. `npx blockml agents-md generate` rewrites it from AgentInstructions in this repository and in direct dependencies that publish a BlockML library, including `@blockml/cli` and `@machineblocks/cli`. A CLI update can change those instructions. After updating either CLI, regenerate the file:
-
-```bash
-npx blockml agents-md generate
-```
-
-The command overwrites `AGENTS.md` when it finds at least one section or rule.
 
 ## License
 
